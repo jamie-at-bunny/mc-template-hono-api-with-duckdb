@@ -1,0 +1,12 @@
+{
+  "name": "mc-template-hono-api",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "bun run --hot src/index.ts",
+    "start": "bun run src/index.ts"
+  },
+  "dependencies": {
+    "duckdb": "^1.2.2",
+    "hono": "^4.7.0"
+  }
+}

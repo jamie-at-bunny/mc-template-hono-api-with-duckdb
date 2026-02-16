@@ -1,0 +1,33 @@
+{
+  "id": "hono-api-duckdb",
+  "name": "Hono API with DuckDB",
+  "description": "Hono API with DuckDB for persistent key-value storage, deployed to Magic Containers.",
+  "icon": "code",
+  "containers": [
+    {
+      "name": "app",
+      "imageNamespace": "library",
+      "imageName": "oven/bun",
+      "imageTag": "1-alpine",
+      "environmentVariables": [
+        {
+          "name": "DB_PATH",
+          "value": "/data/store.duckdb"
+        }
+      ],
+      "volumes": [
+        {
+          "mountPath": "/data",
+          "sizeInMb": 256
+        }
+      ],
+      "endpoints": [
+        {
+          "displayName": "HTTP",
+          "type": "CDN",
+          "containerPort": 3000
+        }
+      ]
+    }
+  ]
+}
